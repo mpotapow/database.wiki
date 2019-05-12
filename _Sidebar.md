@@ -7,4 +7,5 @@
 * [**Updates**](https://github.com/mpotapow/go-sql-builder/wiki/Updates)
 * Increment & Decrement
 * [**Deletes**](https://github.com/mpotapow/go-sql-builder/wiki/Deletes)
+* [**Transactions**](https://github.com/mpotapow/go-sql-builder/wiki/Transactions)
 * Pessimistic Locking
