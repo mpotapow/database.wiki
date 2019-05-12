@@ -1,1 +1,1 @@
-Welcome to the go-sql-builder wiki!
+Welcome to the go database wiki!
