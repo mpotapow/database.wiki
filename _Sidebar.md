@@ -1,3 +1,4 @@
+* [**Configure**](https://github.com/mpotapow/go-sql-builder/wiki/Configure)
 * [**Selects**](https://github.com/mpotapow/go-sql-builder/wiki/Selects)
 * [**Joins**](https://github.com/mpotapow/go-sql-builder/wiki/Joins)
 * Unions
