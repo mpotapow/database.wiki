@@ -8,13 +8,13 @@ res, err := connection.Table("users").Where("id", 1).Get()
 По умолчанию условие сравнение проверяется через равенство "=", но вы можете изменить это поведение передав все три аргумента в метод **Where**.
 ````golang
 res, err := connection.Table("users").Where("id", ">=", 1).Get()
-// select `*` from `users` where `id` >= ?
+// select * from `users` where `id` >= ?
 
 res, err := connection.Table("users").Where("id", "<>", 1).Get()
-// select `*` from `users` where `id` <> ?
+// select * from `users` where `id` <> ?
 
 res, err := connection.Table("users").Where("last_name", "like", "admi%").Get()
-// select `*` from `users` where `id` like ?
+// select * from `users` where `id` like ?
 ````
 
 Вы можете группировать условия написав их друг за другом. Тогда они будут объединены с логическим оператором **and**.
@@ -23,7 +23,7 @@ res, err := connection.Table("users").
             Where("id", 1).
             Where("last_name", "admin").
             Get()
-// select `*` from `users` where `id` = ? and `last_name` = ?
+// select * from `users` where `id` = ? and `last_name` = ?
 ````
 
 Если требуется объединение по логике **or** используйте метод **OrWhere**.
@@ -32,7 +32,7 @@ res, err := connection.Table("users").
             Where("id", 1).
             OrWhere("id", 2).
             Get()
-// select `*` from `users` where `id` = ? or `id` = ?
+// select * from `users` where `id` = ? or `id` = ?
 ````
 
 Для организации группировки условий передайте в качестве первого аргумента функцию.
@@ -45,13 +45,32 @@ res, err := connection.Table("users").
 	        q.Where("id", 1).Where("last_name", "admin")
 	    }).
             Get()
-// select `*` from `users` where (`id` = ? or `id` = ?) or (`id` = ? and `last_name` = ?)
+// select * from `users` where (`id` = ? or `id` = ?) or (`id` = ? and `last_name` = ?)
 ````
 
 Рассмотрим несколько примеров различных вариаций условий, типичных для задач построения запроса. Полный список всех доступных условий смотрите в [контракте](https://github.com/mpotapow/database/blob/master/contracts/query_builder.go).
 ````golang
 res, err := connection.Table("users").WhereNull("last_name").Get()
-// select `*` from `users` where `last_name` is null
+// select * from `users` where `last_name` is null
+
+res, err := connection.Table("users").WhereNotNull("last_name").Get()
+// select * from `users` where `last_name` is not null
+
+res, err := connection.Table("users").WhereIn("id", 1, 2, 3).Get()
+res, err := connection.Table("users").WhereIn("id", []interface{}{1, 2, 3}).Get() // is equal
+// select * from `users` where `id` in (?, ?, ?)
+
+res, err := connection.Table("users").WhereColumn("created_at", "updated_at").Get()
+// select * from `users` where `created_at` = `updated_at`
+
+res, err := connection.Table("users").WhereBetween("id", 1, 10).Get()
+// select * from `users` where `id` between ? and ?
+
+res, err := connection.Table("users").WhereDate("created_at", "2019-03-17 15:41:57").Get()
+// select * from `users` where date(`created_at`) = ?
+
+date := time.Date(2018, 12, 12, 22, 57, 9, 0, time.Local)
+res, err := connection.Table("users").WhereDate("created_at", "!=", date).Get()
+// select * from `users` where date(`created_at`) != ?
 ````
 ### Вложенный Where
-
