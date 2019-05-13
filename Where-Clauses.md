@@ -1,3 +1,5 @@
+### Простой Where
+
 Вы можете использовать метод **Where** у билдера, для добавления условий к запросу.
 ````golang
 res, err := connection.Table("users").Where("id", 1).Get()
@@ -6,13 +8,13 @@ res, err := connection.Table("users").Where("id", 1).Get()
 По умолчанию условие сравнение проверяется через равенство "=", но вы можете изменить это поведение передав все три аргумента в метод **Where**.
 ````golang
 res, err := connection.Table("users").Where("id", ">=", 1).Get()
-// select `id`, `last_name` from `users` where `id` >= ?
+// select `*` from `users` where `id` >= ?
 
 res, err := connection.Table("users").Where("id", "<>", 1).Get()
-// select `id`, `last_name` from `users` where `id` <> ?
+// select `*` from `users` where `id` <> ?
 
 res, err := connection.Table("users").Where("last_name", "like", "admi%").Get()
-// select `id`, `last_name` from `users` where `id` like ?
+// select `*` from `users` where `id` like ?
 ````
 
 Вы можете группировать условия написав их друг за другом. Тогда они будут объединены с логическим оператором **and**.
@@ -21,7 +23,7 @@ res, err := connection.Table("users").
             Where("id", 1).
             Where("last_name", "admin").
             Get()
-// select `id`, `last_name` from `users` where `id` = ? and `last_name` = ?
+// select `*` from `users` where `id` = ? and `last_name` = ?
 ````
 
 Если требуется объединение по логике **or** используйте метод **OrWhere**.
@@ -30,7 +32,7 @@ res, err := connection.Table("users").
             Where("id", 1).
             OrWhere("id", 2).
             Get()
-// select `id`, `last_name` from `users` where `id` = ? or `id` = ?
+// select `*` from `users` where `id` = ? or `id` = ?
 ````
 
 Для организации группировки условий передайте в качестве первого аргумента функцию.
@@ -43,5 +45,13 @@ res, err := connection.Table("users").
 	        q.Where("id", 1).Where("last_name", "admin")
 	    }).
             Get()
-// select `id`, `last_name` from `users` where (`id` = ? or `id` = ?) or (`id` = ? and `last_name` = ?)
+// select `*` from `users` where (`id` = ? or `id` = ?) or (`id` = ? and `last_name` = ?)
 ````
+
+Рассмотрим несколько примеров различных вариаций условий, типичных для задач построения запроса. Полный список всех доступных условий смотрите в [контракте](https://github.com/mpotapow/database/blob/master/contracts/query_builder.go).
+````golang
+res, err := connection.Table("users").WhereNull("last_name").Get()
+// select `*` from `users` where `last_name` is null
+````
+### Вложенный Where
+
