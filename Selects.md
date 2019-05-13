@@ -45,11 +45,27 @@ res, err := connection.Query().
             Get()
 // select `id`, `last_name`, (select `last_name` from `users` where `id` = 1) as `admin_last_name` from `users`
 ````
+Либо вы можете передать функцию в качестве первого аргумента, для построения запроса с помощью билдера.
+````golang
+res, err := connection.Query().
+            Select("id", "last_name").
+            SelectSub(func(q contracts.QueryBuilder) {      
+                q.Select("last_name").
+	          From("users").
+		  Where("id", 1)
+            }, "admin_last_name").
+            From("users").
+            Get()
+// select `id`, `last_name`, (select `last_name` from `users` where `id` = ?) as `admin_last_name` from `users`
+````
 
 ### Отладка запросв
 
 Для отладки и проверки составленного запроса замените метод **Get** на метод **ToSql**. В качестве результата будет возвращена строка содержащая запрос к бд.
 ````golang
-query := connection.Table("users").Select("id").SelectRaw("likes_cnt >= ? as is_popular", 10).ToSql()
+query := connection.Table("users").
+         Select("id").
+         SelectRaw("likes_cnt >= ? as is_popular", 10).
+         ToSql()
 // select `id`, likes_cnt >= ? as is_popular from `users`
 ````
