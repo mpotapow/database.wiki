@@ -4,10 +4,10 @@ res, err := connection.Table("users").Where("id", 1).Get()
 ````
 По умолчанию условие сравнение проверяется через равенство "=", но вы можете изменить это поведение передав все три аргумента в метод **Where**.
 ````golang
-res, err := connection.Table("users").Where("id", "=", 1).Get() // or
+res, err := connection.Table("users").Where("id", "=", 1).Get()
 // select `id`, `last_name` from `users` where `id` = ?
 
-res, err := connection.Table("users").Where("id", "!=", 1).Get() // or
+res, err := connection.Table("users").Where("id", "!=", 1).Get()
 // select `id`, `last_name` from `users` where `id` != ?
 
 res, err := connection.Table("users").Where("id", ">", 1).Get()
