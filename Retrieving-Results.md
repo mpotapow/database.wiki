@@ -8,4 +8,15 @@ builder.From("users") // equal connection.Table("users")
 builder := connection.Query().FromRaw("users as u")
 ````
 
+### Debugging
+
+Для отладки и проверки составленного запроса замените метод **Get** на метод **ToSql**. В качестве результата будет возвращена строка содержащая запрос к бд.
+````golang
+query := connection.Table("users").
+         Select("id").
+         SelectRaw("likes_cnt >= ? as is_popular", 10).
+         ToSql()
+// select `id`, likes_cnt >= ? as is_popular from `users`
+````
+
 ### Aggregates
