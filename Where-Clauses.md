@@ -73,4 +73,15 @@ date := time.Date(2018, 12, 12, 22, 57, 9, 0, time.Local)
 res, err := connection.Table("users").WhereDate("created_at", "!=", date).Get()
 // select * from `users` where date(`created_at`) != ?
 ````
+
+Вы можете составить произвольное условие where, с помощью метода **WhereRaw**. 
+Первым аргументом метод принимает условие, а последующие расцениваются как параметры запроса. 
+````golang
+date := time.Date(2018, 12, 12, 22, 57, 9, 0, time.Local)
+
+res, err := connection.Table("users").
+            WhereRaw("created_at = ? or created_at = '2019-01-01 00:00:00'", date).
+            Get()
+// select * from `users` where created_at = ? or created_at = '2019-01-01 00:00:00'
+````
 ### Вложенный Where
