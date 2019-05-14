@@ -52,14 +52,3 @@ res, err := connection.Query().
             Get()
 // select `id`, `last_name`, (select `last_name` from `users` where `id` = ?) as `admin_last_name` from `users`
 ````
-
-### Отладка запросв
-
-Для отладки и проверки составленного запроса замените метод **Get** на метод **ToSql**. В качестве результата будет возвращена строка содержащая запрос к бд.
-````golang
-query := connection.Table("users").
-         Select("id").
-         SelectRaw("likes_cnt >= ? as is_popular", 10).
-         ToSql()
-// select `id`, likes_cnt >= ? as is_popular from `users`
-````
