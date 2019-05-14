@@ -17,7 +17,7 @@ res, err := connection.Table("users").
 ````
 
 ### GroupBy / Having 
-
+Для группировки результатов запроса используются методы **GroupBy** и **Having**. Метод **Having** по сигнатуре идентичен методу **Where**.
 ````golang
 res, err := connection.Table("users").
             Select("last_name").
@@ -26,4 +26,13 @@ res, err := connection.Table("users").
             Having("cnt", "<=", 1).
             Get()
 // 
+````
+Вы также можете составить произвольное условие фильтрации группировки с помощью метода **HavingRaw**.
+````golang
+res, err := connection.Table("users").
+            Select("last_name").
+            GroupBy("last_name").
+            HavingRaw("max(id) > ?", 15).
+            Get()
+// select `last_name` from `users` group by `last_name` having min(id) < ?
 ````
