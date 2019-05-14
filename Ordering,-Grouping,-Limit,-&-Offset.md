@@ -36,3 +36,11 @@ res, err := connection.Table("users").
             Get()
 // select `last_name` from `users` group by `last_name` having min(id) < ?
 ````
+
+### Offset / Limit
+
+Для ограничения результатов выборки вы можете использовать методы **Offset** и **Limit**.
+````golang
+res, err := connection.Table("users").Offset(10).Limit(5).Get()
+// select * from `users` limit 5 offset 10
+````
