@@ -42,3 +42,11 @@ query := connection.Table("users").
 ````
 
 ### Aggregates
+
+Конструктор запросов также предоставляет различные агрегатные методы, такие как **count**, **max**, **min**, **avg**, и **sum**.
+````golang
+res, err := c.Table("users").Count("*")
+
+res, err := c.Table("users").Max("id")
+// ...
+````
