@@ -85,3 +85,22 @@ res, err := connection.Table("users").
 // select * from `users` where created_at = ? or created_at = '2019-01-01 00:00:00'
 ````
 ### Вложенный Where
+
+Вы можете писать вложенные запросы внутри метода **Where**, передав в качестве аргумента функцию.
+````golang
+res, err := connection.Table("users").
+            Where("id", func(q contracts.QueryBuilder) {
+	        q.Select("id").From("users").Where("id", 1)
+	    }).
+            Get()
+
+res, err := connection.Table("users").
+            WhereNotIn("id", func(q contracts.QueryBuilder) {
+	        q.Select("id").
+                  From("users").
+                  Where("id", 1).
+                  OrWhere("id", 2)
+	    }).
+            Get()
+// select * from `users` where `id` not in (select `id` from `users` where `id` = ? or `id` = ?)
+````
