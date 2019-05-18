@@ -26,8 +26,25 @@ res, err := connection.Table("users").
 
 ### Cross Join Clause
 
+Чтобы выполнить перекрестное соединение, используйте метод **CrossJoin** с именем таблицы, к которой вы хотите выполнить перекрестное соединение. Перекрестные объединения генерируют декартово произведение между первой таблицей и объединенной таблицей.
+````golang
+res, err := connection.Table("sizes").
+            CrossJoin("colours").
+            Get()
+// select * from `sizes` cross join `colours`
+````
 
 ### Advanced Join Clauses
 
+Вы также можете указать более сложные условия соединения. Для начала передайте функцию в качестве второго аргумента в метод join. Функция получит объект **JoinQueryBuilder**, который позволяет вам указать ограничения на предложение join.
+````golang
+res, err := connection.Table("users").
+            Join("user_images", func(q contracts.JoinQueryBuilder) {
+	        q.On("users.id", "=", "user_images.user_id").
+	        Where("users.id", 1)
+	    }).
+            Get()
+// select * from `users` inner join `user_images` where `users`.`id` = `user_images`.`user_id` and `users`.`id` = ?
+````
 
 ### Sub-Query Joins
