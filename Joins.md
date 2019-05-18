@@ -6,7 +6,7 @@ res, err := connection.Table("users").
             Select("users.id", "user_images.id").
             Join("user_images", "users.id", "=", "user_images.user_id").
             Get()
-// select `users`.`id`, `user_images`.`id` from `users` inner join `user_images` where `users`.`id` = `user_images`.`user_id`
+// select `users`.`id`, `user_images`.`id` from `users` inner join `user_images` on `users`.`id` = `user_images`.`user_id`
 ````
 
 ### Left Join / Right Join Clause
@@ -16,12 +16,12 @@ res, err := connection.Table("users").
 res, err := connection.Table("users").
             LeftJoin("user_images", "users.id", "=", "user_images.user_id").
             Get()
-// select * from `users` left join `user_images` where `users`.`id` = `user_images`.`user_id`
+// select * from `users` left join `user_images` on `users`.`id` = `user_images`.`user_id`
 
 res, err := connection.Table("users").
             RightJoin("user_images", "users.id", "=", "user_images.user_id").
             Get()
-// select * from `users` right join `user_images` where `users`.`id` = `user_images`.`user_id`
+// select * from `users` right join `user_images` on `users`.`id` = `user_images`.`user_id`
 ````
 
 ### Cross Join Clause
@@ -44,7 +44,7 @@ res, err := connection.Table("users").
 	        Where("users.id", 1)
 	    }).
             Get()
-// select * from `users` inner join `user_images` where `users`.`id` = `user_images`.`user_id` and `users`.`id` = ?
+// select * from `users` inner join `user_images` on `users`.`id` = `user_images`.`user_id` and `users`.`id` = ?
 ````
 
 ### Sub-Query Joins
@@ -56,7 +56,7 @@ builder := connection.Table("user_images").Where("id", 1)
 res, err := connection.Table("users").
             JoinSub(builder, "um", "users.id", "=", "um.user_id").
             Get()
-// select * from `users` inner join (select * from `user_images` where `id` = ?) as `um` where `users`.`id` = `um`.`user_id`
+// select * from `users` inner join (select * from `user_images` where `id` = ?) as `um` on `users`.`id` = `um`.`user_id`
 
 // is equal 
 res, err := connection.Table("users").
