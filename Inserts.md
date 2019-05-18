@@ -5,9 +5,9 @@ user1 := map[string]interface{}{
     "last_name": "User1",
 }
 
-user1 := map[string]interface{}{
+user2 := map[string]interface{}{
     "age":       2,
-    "last_name": "User1",
+    "last_name": "User2",
 }
 
 res := connection.Table("users").Insert(user1, user2)
