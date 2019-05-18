@@ -8,3 +8,6 @@ res := connection.Table("users").
        Where("name", "Admin").
        Update(fields)
 ````
+
+### Increment & Decrement
+...
