@@ -48,3 +48,27 @@ res, err := connection.Table("users").
 ````
 
 ### Sub-Query Joins
+
+Вы можете использовать методы **JoinSub**, **LeftJoinSub** и **RightJoinSub**, чтобы присоединить запрос к подзапросу.
+````golang
+builder := connection.Table("user_images").Where("id", 1)
+
+res, err := connection.Table("users").
+            JoinSub(builder, "um", "users.id", "=", "um.user_id").
+            Get()
+// select * from `users` inner join (select * from `user_images` where `id` = ?) as `um` where `users`.`id` = `um`.`user_id`
+
+// is equal 
+res, err := connection.Table("users").
+            JoinSub(builder, "um", func(q contracts.JoinQueryBuilder) {
+	        q.On("users.id", "=", "um.user_id")
+	    }).
+            Get()
+
+// is equal
+res, err := connection.Table("users").
+            JoinSub(func(q contracts.QueryBuilder) {
+	        q.From("user_images").Where("id", 1)
+	    }, "um", "users.id", "=", "um.user_id").
+            Get()
+````
