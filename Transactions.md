@@ -21,7 +21,7 @@ connection.Transaction(func(tc contracts.TransactionConnection) error {
 tx := connection.Transaction()
 ````
 
-После получения контекста транзакции, нам становятся доступны методы, **BeginTransaction()** для начата транзакции, **RollBack** отката и **Commit** для ее фиксации.
+После получения контекста транзакции, нам становятся доступны методы, **BeginTransaction()** для начала транзакции, **RollBack** отката и **Commit** для ее фиксации.
 ````golang
 tx := connection.Transaction()
 tx.BeginTransaction()
