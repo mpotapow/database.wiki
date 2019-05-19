@@ -4,3 +4,8 @@ res := connection.Table("users").
        Where("name", "Test").
        Delete()
 ````
+
+Если вам необходимо полностью очистить таблицу, то используйте метод **Truncate**.
+````golang
+res := connection.Table("users").Truncate()
+````
