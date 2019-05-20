@@ -1,7 +1,6 @@
 Welcome to the go database wiki!
 
 ## Features
-- Union
 - Locking
 - Support json
 - Database schema
