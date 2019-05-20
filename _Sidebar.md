@@ -2,7 +2,7 @@
 * [**Retrieving Results**](https://github.com/mpotapow/database/wiki/Retrieving-Results)
 * [**Selects**](https://github.com/mpotapow/database/wiki/Selects)
 * [**Joins**](https://github.com/mpotapow/database/wiki/Joins)
-* [**Unions**}(https://github.com/mpotapow/database/Unions)
+* [**Unions**](https://github.com/mpotapow/database/Unions)
 * [**Where Clauses**](https://github.com/mpotapow/database/wiki/Where-Clauses)
 * [**Ordering, Grouping, Limit, & Offset**](https://github.com/mpotapow/database/wiki/Ordering,-Grouping,-Limit,-&-Offset)
 * [**Inserts**](https://github.com/mpotapow/database/wiki/Inserts)
